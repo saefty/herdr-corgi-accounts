@@ -6,7 +6,8 @@
 //   Go to, the chat bar, Worktrees, timetrack and PR review read them; this mod reads none of their files.
 // - Takes requests on accounts.request: {context, run, at} from Go to and the chat bar (switch the view if needed,
 //   then run the commands), and {action: "assign", space, context, at} from its own space list.
-// - Commands: accounts.next, accounts.set:<id>, accounts.spaces (the space list).
+// - Commands: accounts.next, accounts.set:<id|all>, accounts.spaces (the space list), accounts.pin:<id|auto> (the
+//   shown space, as a click in the space list).
 import { View, div } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
 import { spaces, agents, machines, run, theme, shared, setShared, props, openOverlay, closeOverlay, notify, appHome,
@@ -44,6 +45,7 @@ export default class Accounts extends View {
         if (c === "next") this.setView(nextView(view(), ids));
         else if (c.startsWith("set:") && (c.slice(4) === "all" || ids.includes(c.slice(4)))) this.setView(c.slice(4));
         else if (c === "spaces") this.openList();
+        else if (c.startsWith("pin:")) this.assign(spaces().find((s) => s.active)?.id, c.slice(4) === "auto" ? null : c.slice(4));
         cx.notify();
       }
     });
@@ -128,23 +130,26 @@ export default class Accounts extends View {
   // Requests from Go to, the chat bar and the space list, once each, outside render.
   takeRequest(cx) {
     const req = shared(REQUEST_KEY);
-    if (!req || req.at === this.reqAt) return;
+    // A request left in shared state by an earlier session (older than 5 s at the first render) is dropped.
+    if (!req || !(req.at > (this.reqAt ?? Date.now() - 5000))) return;
     this.reqAt = req.at;
     cx.timer.after(0, (cx) => {
       setShared(REQUEST_KEY, null);
       const ids = Object.keys(this.config.contexts);
-      if (req.action === "assign") {
-        if (!req.space) return;
-        if (req.context && ids.includes(req.context)) this.state.manual[req.space] = req.context;
-        else delete this.state.manual[req.space];
-        this.publish();
-        cx.spawn(async () => this.saveState());
-        return;
-      }
+      if (req.action === "assign") return this.assign(req.space, req.context);
       const v = viewFor(req.context, view(), (req.run ?? []).some(([name]) => name === "space.new"), ids);
       if (v) this.setView(v);
       for (const [name, args] of req.run ?? []) run(name, args ?? {});
     });
+  }
+
+  // Pin a space to a context, or drop the pin (context null or unknown): the rules decide again.
+  assign(space, context) {
+    if (!space) return;
+    if (context && context in this.config.contexts) this.state.manual[space] = context;
+    else delete this.state.manual[space];
+    this.publish();
+    this.saveState();
   }
 
   openList() {
