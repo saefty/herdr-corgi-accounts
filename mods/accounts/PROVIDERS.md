@@ -10,7 +10,7 @@ wants accounts reads these keys on every render and falls back to "everything, u
 
 ## 1. `accounts.api`
 
-`{version: 1}`, set when a copy starts. Test that it is there, not for an exact version.
+`{version: 1}`, set when a copy starts. Check only that it exists; don't compare the version.
 
 ## 2. `accounts.view`
 
@@ -83,5 +83,5 @@ renders are dropped (shared state outlives a restart).
   release accounts then publishes both shapes.
 - `goto.context` and `pr-review.contexts` follow their owners' contracts. If goto or pr-review change theirs, accounts
   publishes the old and the new shape for one release.
-- Planned, not in 1: a key that narrows Herdr's own Spaces, Agents and Tabs lists, once Herdr has one
+- Planned for a later version: a key that narrows Herdr's own Spaces, Agents and Tabs lists, once Herdr has one
   ([herdrdev/herdr-app#1666](https://github.com/herdrdev/herdr-app/issues/1666)).

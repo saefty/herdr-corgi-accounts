@@ -6,19 +6,19 @@
 
 Part of [Corgi](https://github.com/saefty/herdr-corgi), a set of Herdr mods that plug into each other.
 
-One switch for which account Herdr shows. You describe your accounts once (a client, a side project, two Claude
+Accounts adds one switch that picks which account Herdr shows. You describe your accounts once (a client, a side project, two Claude
 subscriptions) and say which folders and git remotes belong to which. The mod draws a small "All · Blue · Red" block,
 works out which account each space belongs to, and tells the other Corgi mods: Go to, the chat bar, Worktrees and PR
 review then show the account in view, tag the rest, and start agents with that account's Claude config.
 
-Every picture on this page is the real app in a test window with invented accounts ("Blue", "Red") and invented
+The screenshots on this page show the app in a test window with invented accounts ("Blue", "Red") and invented
 projects.
 
-## The tour
+## What it does
 
-### Switch the view
+### Switch between accounts
 
-**Which work is on screen right now?** Click a chip: All, or one account.
+Click a chip to show every account (All) or only one.
 
 ![Two windows side by side: All shows four spaces and four agents; Blue shows two of each and a dot on Red](docs/screenshots/views.webp)
 
@@ -27,7 +27,7 @@ projects.
 - Switching away from the space you are in takes you back to where you last were in that view.
 - An account you can't see that has an agent waiting for you turns its chip red, with a dot.
 
-### Which space is which
+### Assign spaces to accounts
 
 **Why is this space in Red?** Right-click the block for the list of spaces and their accounts.
 
@@ -38,17 +38,17 @@ projects.
 - Click an account to pin a space to it; Auto (or a right-click on the row) drops the pin and the rules decide again.
 - A new space belongs to the view it was made in, from its first frame.
 
-### The chat bar follows
+### Chat bar bubbles per account
 
-**An agent needs you, but in which account?** The [chat bar](https://github.com/saefty/herdr-corgi-chatbar) tags
-each bubble with its account and dims the ones the view hides.
+The [chat bar](https://github.com/saefty/herdr-corgi-chatbar) tags each bubble with its account and dims the ones
+the view hides.
 
 ![Blue in view: the web-shop bubble tagged Blue in front, the garden-planner bubble tagged Red dimmed](docs/screenshots/chatbar.webp)
 
 - Go to from a bubble of a hidden account switches the view first, then goes there.
 - A new agent from Go to starts with its account's Claude config (`CLAUDE_CONFIG_DIR`).
 
-### Your repos follow
+### Worktrees per account
 
 **What did I leave unpushed in this account?** [Worktrees](https://github.com/saefty/herdr-corgi-worktrees) lists
 only the checkouts of the account in view.
@@ -60,17 +60,17 @@ only the checkouts of the account in view.
 
 ## Works with
 
-Accounts does nothing visible on its own beyond its chips. It is the one place that owns your accounts, and the other
-Corgi mods read what it publishes. Each keeps working without it.
+On its own, Accounts shows only its chips. It keeps your accounts in one place, and the other Corgi mods read what
+it publishes. Each of them keeps working without it.
 
 - **[Go to](https://github.com/saefty/herdr-corgi-goto)** tags results with their account, prefers the account in
   view when a name is ambiguous, switches the view before it goes somewhere hidden, and starts agents with the
   account's environment.
 - **[Chat bar](https://github.com/saefty/herdr-corgi-chatbar)** tags bubbles and dims the ones the view hides.
 - **[Worktrees](https://github.com/saefty/herdr-corgi-worktrees)** lists only the view's checkouts.
-- **[PR review](https://github.com/saefty/herdr-corgi-pr-review)** shows the view's PRs, runs Claude, `gh` and
-  clones with the PR's account's environment, clones into the account's `cloneRoot`, and offers "Switch to Red" for
-  a PR the view hides.
+- **[PR review](https://github.com/saefty/herdr-corgi-pr-review)** shows the pull requests of the account in view,
+  runs Claude, `gh` and clones with the environment of the pull request's account, clones into the account's
+  `cloneRoot`, and offers "Switch to Red" for a pull request the view hides.
 
 ## Requirements
 
@@ -145,8 +145,8 @@ Pins you make in the space list are kept in `~/.config/herdr-app/data/accounts/s
 | `accounts.spaces` | Open the space list (as a right-click on the block). |
 | `accounts.pin:<id>` | Pin the shown space to an account; `accounts.pin:auto` drops the pin. |
 
-Bind them in `keys.json`, for example `"ctrl-alt-a": "accounts.next"`. There is no sample `keys.json`: no key is
-taken for you.
+Bind them in `keys.json`, for example `"ctrl-alt-a": "accounts.next"`. The repo has no sample `keys.json`, so it binds
+no key for you.
 
 ## What it publishes
 
@@ -173,7 +173,7 @@ stale with every Herdr update. [RECIPE.md](RECIPE.md#filtering-herdrs-own-lists-
 start agents with the account's environment from the + menu, and the steps to redo the clones after a Herdr update.
 An agent can do it for you; it asks before it changes anything in `~/.config/herdr-app`.
 
-Once Herdr ships that API, accounts will set it and the clones can go.
+When Herdr adds that API, Accounts will use it and you can remove the clones.
 
 ## Limits
 
@@ -182,11 +182,11 @@ Once Herdr ships that API, accounts will set it and the clones can go.
 - Go to and Worktrees pick the longest matching folder rule, accounts the first. Keep path rules from the most to the
   least specific and they agree.
 - Without the filtering clones, Herdr's own Spaces, Agents and Tabs lists show every account.
-- The view is one for the whole window, not one per layout.
+- The view applies to the whole window. Layouts can't have their own view.
 
-## What's in here
+## Files
 
-- `mods/accounts/`: the mod. `rules.js` (which space is which), `config.js` (the settings and their defaults),
+- `mods/accounts/`: the mod. `rules.js` (the account of each space), `config.js` (the settings and their defaults),
   `doc.js` (what is published), `main.js` (the block, the space list, requests and commands).
 - `mods/accounts/PROVIDERS.md`: the contract for other mods.
 - `RECIPE.md`: the brief to build it from scratch, the behavior to preserve, and the clone recipe.
