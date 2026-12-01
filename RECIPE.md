@@ -99,7 +99,7 @@ Herdr's shipped Spaces, Agents and Tabs lists can't be narrowed by a mod yet: th
 ([herdrdev/herdr-app#1666](https://github.com/herdrdev/herdr-app/issues/1666), "Mod API: let a mod narrow the shipped
 Spaces, Agents and Tabs lists"). Until there is, a person who wants those lists to follow the view uses clones with a
 few marked changes. This repo ships none: a clone is a snapshot of one Herdr version and goes stale. When Herdr ships
-the API, accounts sets that key and the clones can be deleted (point the layout back at `spaces`, `agents`, `tabs`).
+the API, accounts will use it and the person can delete the clones (point the layout back at `spaces`, `agents`, `tabs`).
 
 **Never change `~/.config/herdr-app` without the person's yes.** Do the work in a test home first (AGENTS.md), show
 what changes, then apply it in one step.

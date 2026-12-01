@@ -12,4 +12,4 @@ from the + menu in the right account. Herdr has no API for that yet
 4. After a Herdr update, re-port with the steps in the recipe; don't patch an old clone in place.
 5. Use generic names in anything you write down or show (Blue, Red, `~/code`); the person's own accounts, paths and
    remotes stay in their config.
-6. Once Herdr ships the filter API, tell the person: accounts sets that key in a new release and the clones can go.
+6. Once Herdr ships the filter API, tell the person: a new release of accounts will use it, and the clones can be removed.
