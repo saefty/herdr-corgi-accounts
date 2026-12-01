@@ -81,3 +81,11 @@ English, plain full sentences, no slogans.
 - `gh` cannot attach images. Ask the person to drag `before.png` and `after.png` into the description, or link the
   files you changed under `docs/screenshots/`.
 - One topic per pull request, Conventional Commits, and leave the version and `CHANGELOG.md` alone.
+
+## This repo: accounts
+
+- Herdr's own Spaces, Agents and Tabs lists follow the view only through clones of those mods, because Herdr has no
+  filter API yet ([herdrdev/herdr-app#1666](https://github.com/herdrdev/herdr-app/issues/1666)). When a person asks
+  for that, follow [docs/agents/clones.md](docs/agents/clones.md). Never edit `~/.config/herdr-app` without the
+  person's yes.
+- In a test window, `accounts.set:<id>`, `accounts.pin:<id|auto>` and `accounts.spaces` reach every state a click does.
